@@ -1,0 +1,18 @@
+{
+  "name": "5lead-blog",
+  "private": true,
+  "type": "module",
+  "description": "Täglicher Fachartikel für blog.mirco-schindewolf.de: schreiben (Claude), freigeben (GitHub Issue), bauen (statisch, mit RSS).",
+  "scripts": {
+    "schreiben": "node scripts/schreiben.mjs",
+    "freigabe": "node scripts/freigabe.mjs",
+    "bauen": "node scripts/bauen.mjs",
+    "vorschau": "node scripts/bauen.mjs && node scripts/vorschau-server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.10.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

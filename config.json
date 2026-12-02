@@ -1,0 +1,46 @@
+{
+  "seite": {
+    "url": "https://blog.mirco-schindewolf.de",
+    "titel": "Mirco Schindewolf · Blog",
+    "beschreibung": "Mirco Schindewolf begleitet als Coach Geschäftsführer, Betriebsleiter und Führungskräfte im Mittelstand dabei, Veränderungen wie Nachfolge, Fusion, neue Strukturen und KI-Einführung wirksam zu führen. Grundlage ist das 5 LEAD Leadership System.",
+    "autor": "Mirco Schindewolf",
+    "hauptseite": "https://mirco-schindewolf.de/",
+    "impressum": "https://mirco-schindewolf.de/impressum/",
+    "datenschutz": "https://mirco-schindewolf.de/datenschutzerklaerung/"
+  },
+  "claude": {
+    "modell": "claude-sonnet-5-5",
+    "effort": "medium",
+    "max_tokens": 32000
+  },
+  "freigabe": {
+    "stunden_bis_veroeffentlichung": 24,
+    "github_benutzer_fuer_benachrichtigung": ""
+  },
+  "interne_links": [
+    { "url": "https://mirco-schindewolf.de/quickcheck/", "thema": "Kostenloser 5 LEAD Führungs-Quickcheck (8 Minuten)" },
+    { "url": "https://mirco-schindewolf.de/system/", "thema": "Das 5 LEAD System: Leadership, Emotion, Action, Direction, Identity" },
+    { "url": "https://mirco-schindewolf.de/coaching/", "thema": "5 LEAD Coaching für Geschäftsführer und Führungskräfte" },
+    { "url": "https://mirco-schindewolf.de/ki-fuehrungscheck/", "thema": "KI Führungscheck für Unternehmen" },
+    { "url": "https://mirco-schindewolf.de/gespraechsleitfaden/", "thema": "Gesprächsleitfaden für schwierige Gespräche" },
+    { "url": "https://mirco-schindewolf.de/rollenwechsel/", "thema": "Die ersten 90 Tage als Führungskraft" },
+    { "url": "https://mirco-schindewolf.de/entwicklungsplan/", "thema": "Entwicklungsplan-Vorlage für Mitarbeitende" },
+    { "url": "https://mirco-schindewolf.de/fuehrungsfehler/", "thema": "Führungsfehler erkennen und vermeiden" },
+    { "url": "https://mirco-schindewolf.de/selbstanalyse/", "thema": "Führungs-Selbstanalyse" },
+    { "url": "https://mirco-schindewolf.de/schwieriger-mitarbeiter-zurueckgewinnen/", "thema": "Leitfaden: schwierigen Mitarbeiter zurückgewinnen" },
+    { "url": "https://mirco-schindewolf.de/blog/delegation/", "thema": "Wirksam delegieren ohne Kontrollverlust" },
+    { "url": "https://mirco-schindewolf.de/blog/digitalisierung-neue-arbeitsformen/", "thema": "Hybride Teams führen" },
+    { "url": "https://mirco-schindewolf.de/blog/entscheidungsdruck/", "thema": "Entscheidungsdruck souverän meistern" },
+    { "url": "https://mirco-schindewolf.de/blog/fuehrung-ohne-system/", "thema": "Warum Führung ohne System nicht funktioniert" },
+    { "url": "https://mirco-schindewolf.de/blog/guter-mitarbeiter-kuendigung/", "thema": "Wenn der beste Mitarbeiter kündigt" },
+    { "url": "https://mirco-schindewolf.de/blog/leistungsprobleme-im-team/", "thema": "Leistungsprobleme im Team früh erkennen" },
+    { "url": "https://mirco-schindewolf.de/blog/mitarbeitermotivation/", "thema": "Mitarbeitermotivation, die wirklich hilft" },
+    { "url": "https://mirco-schindewolf.de/blog/schwierige-mitarbeiter/", "thema": "Schwierige Mitarbeiter und Konflikte" },
+    { "url": "https://mirco-schindewolf.de/blog/selbstfuehrung/", "thema": "Selbstführung lernen" },
+    { "url": "https://mirco-schindewolf.de/blog/talententwicklung/", "thema": "Top Performer halten und entwickeln" },
+    { "url": "https://mirco-schindewolf.de/blog/team-entwicklung/", "thema": "Ein Team, das mitdenkt" },
+    { "url": "https://mirco-schindewolf.de/blog/team-performt-nicht/", "thema": "Wenn das Team nicht performt" },
+    { "url": "https://mirco-schindewolf.de/blog/veraenderungsmanagement/", "thema": "Veränderungsmanagement ohne Widerstand" },
+    { "url": "https://mirco-schindewolf.de/blog/zeitmangel-fuehrungskraft/", "thema": "Zeitmangel als Führungskraft lösen" }
+  ]
+}

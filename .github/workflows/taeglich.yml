@@ -1,0 +1,89 @@
+name: Täglicher Blogartikel
+
+on:
+  schedule:
+    # Jeden Tag um 05:15 UTC (06:15 Uhr Winterzeit, 07:15 Uhr Sommerzeit):
+    # fälligen Entwurf veröffentlichen, neuen Entwurf schreiben, Seite neu bauen.
+    - cron: '15 5 * * *'
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: 'Was soll passieren?'
+        type: choice
+        default: normal
+        options:
+          - normal
+          - sofort-veroeffentlichen
+          - nur-neu-bauen
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: blog
+  cancel-in-progress: false
+
+jobs:
+  blog:
+    # Bei Kommentaren nur reagieren, wenn der Inhaber "freigeben" schreibt.
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.comment.author_association == 'OWNER' &&
+       startsWith(github.event.issue.title, 'Entwurf:') &&
+       contains(github.event.comment.body, 'freigeben'))
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Fällige Entwürfe veröffentlichen
+        if: github.event_name != 'issue_comment' && inputs.modus != 'nur-neu-bauen'
+        run: node scripts/freigabe.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Entwurf per Kommentar sofort freigeben
+        if: github.event_name == 'issue_comment'
+        run: node scripts/freigabe.mjs --jetzt ${{ github.event.issue.number }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Neuen Artikel schreiben
+        if: github.event_name != 'issue_comment' && inputs.modus != 'nur-neu-bauen'
+        run: node scripts/schreiben.mjs ${{ inputs.modus == 'sofort-veroeffentlichen' && '--sofort' || '' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Änderungen speichern
+        run: |
+          git config user.name "blog-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artikel themen.json
+          git diff --cached --quiet || git commit -m "Blog: $(date -u +%Y-%m-%d)"
+          git push
+
+      - name: Seite bauen
+        run: node scripts/bauen.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
