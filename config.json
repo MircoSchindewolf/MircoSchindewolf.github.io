@@ -15,7 +15,7 @@
   },
   "freigabe": {
     "stunden_bis_veroeffentlichung": 24,
-    "github_benutzer_fuer_benachrichtigung": ""
+    "github_benutzer_fuer_benachrichtigung": "MircoSchindewolf"
   },
   "interne_links": [
     { "url": "https://mirco-schindewolf.de/quickcheck/", "thema": "Kostenloser 5 LEAD Führungs-Quickcheck (8 Minuten)" },
